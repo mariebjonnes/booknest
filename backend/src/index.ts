@@ -7,7 +7,6 @@ import authRoutes from './routes/auth.routes.js'
 dotenv.config()
 
 const app = express()
-const JWT_SECRET = process.env.JWT_SECRET || 'hemlig_nyckel'
 
 app.use(cors({ origin: true, credentials: true }))
 app.use(express.json())

@@ -3,7 +3,7 @@
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import pool from '../config/database.js'
-import type { User } from '../models/user.model.js'
+import type { User } from '../types/user.types.js'
 
 // registrering av användare
 
@@ -12,20 +12,25 @@ export const registerUser = async (
     email: string,
     password: string
 ) => {
-    const [rows] = await pool.execute(
-        'SELECT * FROM users WHERE username = ?',
-        [username]
-    )
+    try {
+        const [rows] = await pool.execute(
+            'SELECT * FROM users WHERE username = ?',
+            [username]
+        )
 
-    if ((rows as User[]).length > 0) {
-        throw new Error('Username already exists')
+        if ((rows as User[]).length > 0) {
+            throw new Error('Username already exists')
+        }
+        const hashedPassword = await bcrypt.hash(password, 10)
+        const [result]: any = await pool.execute(
+            'INSERT INTO users (username, email, password) VALUES (?, ?, ?)',
+            [username, email, hashedPassword]
+        )
+        return { userId: result.insertId, username }
+    } catch (error) {
+        console.error('Error in registerUser:', error)
+        throw Error
     }
-    const hashedPassword = await bcrypt.hash(password, 10)
-    const [result]: any = await pool.execute(
-        'INSERT INTO users (username, email, password) VALUES (?, ?, ?)',
-        [username, email, hashedPassword]
-    )
-    return { userId: result.insertId, username }
 }
 
 // inloggning av användare
