@@ -29,43 +29,48 @@ export const registerUser = async (
         return { userId: result.insertId, username }
     } catch (error) {
         console.error('Error in registerUser:', error)
-        throw Error
+        throw error
     }
 }
 
 // inloggning av användare
 
 export const loginUser = async (username: string, password: string) => {
-    const [rows] = await pool.execute(
-        'SELECT * FROM users WHERE username = ?',
-        [username]
-    )
-    const user = (rows as User[])[0]
+    try {
+        const [rows] = await pool.execute(
+            'SELECT * FROM users WHERE username = ?',
+            [username]
+        )
+        const user = (rows as User[])[0]
 
-    if (!user) {
-        throw new Error('Invalid username or password')
-    }
-
-    const isPasswordValid = await bcrypt.compare(password, user.password)
-
-    if (!isPasswordValid) {
-        throw new Error('Invalid username or password')
-    }
-    if (!process.env.JWT_SECRET) {
-        throw new Error('JWT secret is not defined')
-    }
-
-    const token = jwt.sign(
-        {
-            userId: user.user_id,
-            username: user.username
-        },
-        process.env.JWT_SECRET,
-        {
-            expiresIn: '1h'
+        if (!user) {
+            throw new Error('Invalid username or password')
         }
-    )
-    return token
+
+        const isPasswordValid = await bcrypt.compare(password, user.password)
+
+        if (!isPasswordValid) {
+            throw new Error('Invalid username or password')
+        }
+        if (!process.env.JWT_SECRET) {
+            throw new Error('JWT secret is not defined')
+        }
+
+        const token = jwt.sign(
+            {
+                userId: user.user_id,
+                username: user.username
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: '1h'
+            }
+        )
+        return token
+    } catch (error) {
+        console.error('Error in loginUser:', error)
+        throw error
+    }
 }
 
 // verifiera token

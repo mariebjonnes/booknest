@@ -1,4 +1,4 @@
-// Controllers för autentisering och användarhantering i BookNest-appen. Inkluderar funktioner för registrering, inloggning, och tokenhantering.
+// Controllers för autentisering och användarhantering i BookNest-appen. Inkluderar funktioner för registrering, inloggning,utloggning och tokenhantering.
 
 import type { Request, Response } from 'express'
 import { registerUser, loginUser } from '../services/auth.service.js'

@@ -10,7 +10,7 @@ router.post('/register', register)
 router.post('/login', login)
 router.post('/logout', logout)
 
-//testroute för JWT token.
+//testroute för JWT token. /profile route kommer vi behöva sen.
 router.get('/profile', authenticateToken, (req, res) => {
     res.json({ message: 'Du är inloggad!', user: (req as any).user })
 })
