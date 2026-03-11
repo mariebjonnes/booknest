@@ -4,6 +4,7 @@ import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import pool from '../config/database.js'
 import type { User } from '../types/user.types.js'
+import type { ResultSetHeader } from 'mysql2'
 
 // registrering av användare
 
@@ -14,15 +15,19 @@ export const registerUser = async (
 ) => {
     try {
         const [rows] = await pool.execute(
-            'SELECT * FROM users WHERE username = ?',
-            [username]
+            'SELECT * FROM users WHERE username = ? OR email = ?',
+            [username, email]
         )
 
-        if ((rows as User[]).length > 0) {
-            throw new Error('Username already exists')
+        const existingUser = (rows as User[])[0]
+        if (existingUser) {
+            if (existingUser.username === username) {
+                throw new Error('Username already exists')
+            }
+            throw new Error('Email already exists')
         }
         const hashedPassword = await bcrypt.hash(password, 10)
-        const [result]: any = await pool.execute(
+        const [result] = await pool.execute<ResultSetHeader>(
             'INSERT INTO users (username, email, password) VALUES (?, ?, ?)',
             [username, email, hashedPassword]
         )

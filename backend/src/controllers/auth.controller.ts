@@ -28,6 +28,12 @@ const register = async (req: Request, res: Response) => {
         ) {
             return res.status(400).json({ message: error.message })
         }
+        if (
+            error instanceof Error &&
+            error.message === 'Email already exists'
+        ) {
+            return res.status(400).json({ message: error.message })
+        }
         res.status(500).json({ message: 'Error registering user' })
     }
 }
