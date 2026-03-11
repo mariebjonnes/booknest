@@ -14,7 +14,10 @@ const register = async (req: Request, res: Response) => {
     if (!username || !email || !password) {
         return res.status(400).json({ message: 'All fields are required' })
     }
-
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(email)) {
+        return res.status(400).json({ message: 'Invalid email address' })
+    }
     try {
         const user = await registerUser(username, email, password)
         res.status(201).json({
