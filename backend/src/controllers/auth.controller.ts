@@ -62,7 +62,7 @@ const login = async (req: Request, res: Response) => {
             maxAge: 3600000 // 1 timme
         })
 
-        res.json({ message: 'Login successful' })
+        res.json({ message: `Welcome, ${username}!` })
     } catch (error) {
         if (
             error instanceof Error &&
