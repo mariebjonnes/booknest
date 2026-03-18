@@ -2,6 +2,7 @@ import express from 'express'
 import dotenv from 'dotenv'
 import pool from './db.js'
 import bookRoutes from './routes/books.js'
+import favoriteRoutes from './routes/favorites.js'
 
 dotenv.config()
 
@@ -10,8 +11,11 @@ const PORT = process.env.PORT || 3000
 
 app.use(express.json())
 
-//Routes
-app.use('/books', bookRoutes)
+//Book routes
+app.use('/book', bookRoutes)
+
+//Favorite routes
+app.use('/favorites', favoriteRoutes)
 
 pool.getConnection()
     .then(() => console.log('MySQL connected!'))

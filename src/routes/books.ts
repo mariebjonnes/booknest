@@ -1,14 +1,14 @@
 import { Router } from 'express'
-import { importBook } from '../controllers/books.js'
-
-/* Get book */
+import { getBook, importBook } from '../controllers/books.js'
 
 const router = Router()
 
+// Import a book from Gutendex API and save to database
 router.post('/import/:id', importBook)
 
-export default router
+// Get a book by its gutendex ID
+router.get('/:id', getBook)
 
-/* Get books */
+export default router
 
 /* Get favorite book */

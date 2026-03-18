@@ -1,7 +1,14 @@
 import type { Request, Response } from 'express'
 import { importBooksFromGutendex } from '../services/gutendex.js'
+import { getBookByGutendexId } from '../services/books.js'
 
-/* Get book */
+/* function parseGutendexId(raw: string | undefined): number | null {
+        if (!raw) return null
+        const id = parseInt(raw, 10)
+        return isNaN(id) || id <= 0 ? null : id
+    } */
+
+// Import a book from Gutendex API and save to database
 export async function importBook(req: Request, res: Response) {
     try {
         const gutendexId = parseInt(req.params.id, 10)
@@ -12,6 +19,21 @@ export async function importBook(req: Request, res: Response) {
         res.status(500).json({ error: 'Failed to get book' })
     }
 }
-/* Get books */
+// Get a book by its gutendex ID
+export async function getBook(req: Request, res: Response) {
+    try {
+        const gutendexId = parseInt(req.params.id, 10)
+        const book = await getBookByGutendexId(gutendexId)
 
-/* Get favorite book */
+        if (!book) {
+            res.status(404).json({ message: 'Book not found' })
+            return
+        }
+
+        console.log(`Returning book "${book.title}" with id: ${book.book_id}`)
+        res.json(book)
+    } catch (error) {
+        console.error('Error getting book:', error)
+        res.status(500).json({ error: 'Failed to get book' })
+    }
+}
