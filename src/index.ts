@@ -1,26 +1,12 @@
-import express from 'express'
-import dotenv from 'dotenv'
-import pool from './db.js'
-import bookRoutes from './routes/books.js'
-import favoriteRoutes from './routes/favorites.js'
+import type { UserReview } from './models/review.js'
 
-dotenv.config()
+const review: UserReview = {
+    userName: 'John Doe',
+    bookId: '123',
+    rating: 4,
+    reviewText: 'Love this book, highly recommend it!',
+    reviewId: '235',
+    createdAt: new Date()
+}
 
-const app = express()
-const PORT = process.env.PORT || 3000
-
-app.use(express.json())
-
-//Book routes
-app.use('/book', bookRoutes)
-
-//Favorite routes
-app.use('/favorites', favoriteRoutes)
-
-pool.getConnection()
-    .then(() => console.log('MySQL connected!'))
-    .catch((err) => console.log('MySQL error:', err))
-
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`)
-})
+console.log(review)
