@@ -1,4 +1,4 @@
-// Här skapar vi en pool av anslutningar till vår MySQL databas. Detta gör vi för att effektivt hantera flera samtidiga databasförfrågningar utan att behöva öppna och stänga en anslutning varje gång. Vi använder mysql2/promise för att kunna använda async/await syntaxen när vi gör databasförfrågningar i våra controllers och services.
+// Här skapar jag en pool av anslutningar till vår MySQL databas (gjorde en mockversion som kommer tas bort när vi kopplar mot vår riktiga MySQL databas). Poolen skapas för att effektivt hantera flera samtidiga databasförfrågningar utan att behöva öppna och stänga en anslutning varje gång. Mysql2/promise används för att kunna använda async/await syntaxen när jag sen gör databasförfrågningar i controllers och services.
 
 import mysql from 'mysql2/promise'
 import dotenv from 'dotenv'

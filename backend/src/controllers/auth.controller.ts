@@ -1,10 +1,11 @@
 // Controllers för autentisering och användarhantering i BookNest-appen. Inkluderar funktioner för registrering, inloggning,utloggning och tokenhantering.
 
+// Importerar request och response types från express. Importerar också registerUser och loginUser från mina services för att kunna använda dem i mina funktioner i controllers. Här hanteras logiken med att registrera, logga in användare och hantera JWT token i cookies.
+
 import type { Request, Response } from 'express'
 import { registerUser, loginUser } from '../services/auth.service.js'
 
-// Spara JWT i en httpOnly cookie för bättre säkerhet (kan hanteras på klientsidan).
-// Mer säkert än att spara det i localstorage.
+// Spara JWT i en httpOnly cookie för bättre säkerhet än localstorage.
 
 // registrering av användare
 
