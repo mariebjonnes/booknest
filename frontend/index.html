@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>BookNest</title>
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+    <body>
+        <nav>
+            <header class="header">
+                <div class="logo-container">
+                    <a href="/" class="logo-title">BookNest</a>
+                </div>
+
+                <button class="hamburger-menu" aria-label="Meny">☰</button>
+
+                <div class="nav-container">
+                    <ul class="navbar">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                    <div class="nav-btns">
+                        <button class="log-in-btn">Log in</button>
+                        <button class="sign-up-btn">Sign up</button>
+                    </div>
+                </div>
+            </header>
+        </nav>
+
+        <section id="hero">
+            <div class="hero-container">
+                <div id="hero-text">
+                    <h1>The cozy nest for your books</h1>
+                    <p>
+                        Keep track of every book you read and connect with a
+                        community that loves stories as much as you do
+                    </p>
+                </div>
+
+                <div id="hero-image">
+                    <img src="/img/Hero-booknest.png" alt="Hero Picture" />
+                </div>
+            </div>
+        </section>
+
+        <div id="login-modal" class="hidden">
+            <div class="login-box">
+                <button
+                    type="button"
+                    id="close-login"
+                    aria-label="Close-login-btn"
+                    class="close-login-btn"
+                >
+                    &times;
+                </button>
+
+                <h2 class="login-title">Log in</h2>
+
+                <form id="login-form" novalidate autocomplete="on">
+                    <label for="username">Username:</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        autocomplete="username"
+                        required
+                    />
+
+                    <label for="password">Password:</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="current-password"
+                        required
+                    />
+
+                    <button type="submit" class="login-submit-btn">
+                        Log in
+                    </button>
+                </form>
+
+                <p id="message" hidden></p>
+                <p id="error" role="alert"></p>
+            </div>
+        </div>
+        <div id="signup-modal" class="hidden">
+            <div class="login-box">
+                <button
+                    type="button"
+                    id="close-signup"
+                    aria-label="Close sign up"
+                    class="close-login-btn"
+                >
+                    &times;
+                </button>
+                <h2 class="login-title">Sign up</h2>
+
+                <form id="signup-form" novalidate autocomplete="on">
+                    <label for="signup-username">Username</label>
+                    <input
+                        type="text"
+                        id="signup-username"
+                        name="username"
+                        required
+                    />
+                    <label for="signup-email">Email</label>
+                    <input
+                        type="email"
+                        id="signup-email"
+                        name="email"
+                        required
+                    />
+                    <label for="signup-password">Password</label>
+                    <input
+                        type="password"
+                        id="signup-password"
+                        name="password"
+                        required
+                    />
+                    <button type="submit" class="login-submit-btn">
+                        Create account
+                    </button>
+                </form>
+                <p id="signup-error" role="alert"></p>
+            </div>
+        </div>
+        <script src="./dist/main.js" defer></script>
+    </body>
+</html>
