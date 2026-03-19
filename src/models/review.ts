@@ -1,14 +1,17 @@
 import mongoose, { Schema, Document } from 'mongoose'
 
-export interface UserReview extends Document {
+export interface UserReview {
     userName: string
     bookId: string
     rating: number
     reviewText: string
+    reviewId: string
     createdAt: Date
 }
 
-const reviewSchema = new Schema<UserReview>({
+export interface UserReviewDocument extends UserReview, Document {}
+
+const reviewSchema = new Schema<UserReviewDocument>({
     userName: {
         type: String,
         required: true
@@ -28,11 +31,15 @@ const reviewSchema = new Schema<UserReview>({
         type: String,
         required: true
     },
+    reviewId: {
+        type: String,
+        required: true
+    },
     createdAt: {
         type: Date,
         default: Date.now
     }
 })
 
-const Review = mongoose.model<UserReview>('Review', reviewSchema)
+const Review = mongoose.model<UserReviewDocument>('Review', reviewSchema)
 export default Review

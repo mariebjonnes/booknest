@@ -5,6 +5,7 @@ const review: UserReview = {
     bookId: '123',
     rating: 4,
     reviewText: 'Love this book, highly recommend it!',
+    reviewId: '235',
     createdAt: new Date()
 }
 
