@@ -19,7 +19,10 @@ export async function addFavoriteController(req: Request, res: Response) {
 }
 
 // Get all favorite books for a user
-export async function getFavoritesController(req: Request, res: Response) {
+export async function getFavoritesController(
+    req: Request<{ userId: string }>,
+    res: Response
+) {
     try {
         const userId = parseInt(req.params.userId, 10)
         const favorites = await favoriteByUserId(userId)

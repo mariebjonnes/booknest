@@ -9,7 +9,7 @@ import { getBookByGutendexId } from '../services/books.js'
     } */
 
 // Import a book from Gutendex API and save to database
-export async function importBook(req: Request, res: Response) {
+export async function importBook(req: Request<{ id: string }>, res: Response) {
     try {
         const gutendexId = parseInt(req.params.id, 10)
         const bookId = await importBooksFromGutendex(gutendexId)
@@ -20,7 +20,7 @@ export async function importBook(req: Request, res: Response) {
     }
 }
 // Get a book by its gutendex ID
-export async function getBook(req: Request, res: Response) {
+export async function getBook(req: Request<{ id: string }>, res: Response) {
     try {
         const gutendexId = parseInt(req.params.id, 10)
         const book = await getBookByGutendexId(gutendexId)
