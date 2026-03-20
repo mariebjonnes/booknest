@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booknest - Review</title>
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/review.css">
+    <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+/>
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+/>
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loading-book">📖</div>
+        <p>Laddar bok...</p>
+    </div>
+    <nav>
+        <header class="header">
+            <div class="logo-container">
+                <a href="/" class="logo-title">BookNest</a>
+            </div>
+            <button class="hamburger-menu" aria-label="Meny">☰</button>
+            <div class="nav-container">
+                <ul class="navbar">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">My favorites</a></li>
+                </ul>
+                <div class="nav-btns">
+                    <button class="profile-btn">
+                        <i class="bi bi-person-circle"></i>
+                    </button>
+                    <button class="sign-out-btn">Sign out</button>
+                </div>
+            </div>
+        </header>
+    </nav>
+
+    <main class="review-page">
+        <section class="book-detail">
+            <div class="book-cover">
+<img id="book-cover-img" src="" alt="Picture of book cover"/>
+            </div>
+            <div class="book-info">
+                <h1 id="book-title"></h1>
+                <p class="book-author" id="book-author"></p>
+                <p class="book-description" id="book-description"></p>
+                <p class="book-subjects" id="book-subjects"></p>
+                <p class="book-pages" id="book-pages"></p>
+                <p class="book-published" id="book-published"></p>
+            </div>
+        </section>
+
+        <section class="review-section">
+            <h2>Reviews</h2>
+
+            <form id="review-form" class="review-form">
+                <input type="text" name="userName" placeholder="Your name" required/>
+                <div class="star-rating">
+                    <span class="star" data-value="1">&#9733;</span>
+                        <span class="star" data-value="2">&#9733;</span>
+                        <span class="star" data-value="3">&#9733;</span>
+                        <span class="star" data-value="4">&#9733;</span>
+                        <span class="star" data-value="5">&#9733;</span>
+                </div>
+                <input type="hidden" name="rating" id="rating-value" />
+                <textarea name="reviewText" placeholder="Write your review here" required></textarea>
+                <button type="submit" class="submit-review-btn">Submit Review</button>
+            </form>
+
+            <div id="reviews-list"></div>
+        </section>
+        </main>
+        
+
+
+    <!-- Javascript koppling -->
+    <script src="/js/hamburgerMenu.js"></script>
+    <script src="/js/review.js"></script>
+</body>
+</html>

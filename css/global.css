@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Oswald:wght@200..700&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Birthstone&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Gloock&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff7d1;
+}
+
+/* Navbar design*/
+
+nav {
+    position: fixed;
+    isolation: isolate;
+    width: 100%;
+    z-index: 9;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff7d1;
+    position: relative;
+    padding: 10px 40px;
+}
+
+.logo-container {
+    font-size: 1.5rem;
+    font-weight: 450;
+    font-family: 'Lora', sans-serif;
+    padding-left: 20px;
+}
+
+.logo-container a {
+    text-decoration: none;
+    color: #223c2e;
+    cursor: pointer;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.navbar {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    position: static;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #223c2e;
+    cursor: pointer;
+    font-family: 'Lora', sans-serif;
+    font-weight: 450;
+    font-size: 1.2rem;
+    padding-bottom: 4px;
+}
+
+.navbar a:hover {
+    border-bottom: 3px solid #dac5db;
+}
+
+.nav-btns {
+    position: absolute;
+    right: 20px;
+    z-index: 11;
+    align-items: center;
+}
+
+.log-in-btn,
+.sign-up-btn,
+.profile-btn,
+.sign-out-btn {
+    background-color: #dac5db;
+    color: black;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    font-family: 'Lora', sans-serif;
+    border: none;
+    transition: 0.3s;
+}
+
+.log-in-btn:hover,
+.sign-up-btn:hover,
+.profile-btn:hover,
+.sign-out-btn:hover {
+    background-color: #b895b9;
+}
+
+.hamburger-menu {
+    display: none;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Media queries design */
+
+@media (max-width: 650px) {
+    .nav-container {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #fff7d1;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 10;
+    }
+
+    .nav-container.open {
+        display: flex;
+    }
+
+    .navbar {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        background: transparent;
+        position: static;
+        transform: none;
+        gap: 0;
+        z-index: 11;
+    }
+
+    .navbar li {
+        margin: 1rem 0;
+        text-align: center;
+        padding: 0;
+    }
+
+    .navbar a {
+        display: block;
+        width: 100%;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        padding: 8px 0;
+        transition: border-bottom 0.2s;
+        text-align: center;
+        background: transparent;
+    }
+
+    .navbar a:hover {
+        border-bottom: 3px solid #dac5db;
+    }
+
+    .nav-btns {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        background: transparent;
+        position: relative;
+        right: auto;
+        gap: 0;
+        z-index: 11;
+    }
+
+    .log-in-btn,
+    .sign-up-btn {
+        min-width: 100px;
+        width: fit-content;
+        padding: 10px 20px;
+        margin: 0 auto;
+    }
+
+    .log-in-btn:hover,
+    .sign-up-btn:hover {
+        background-color: #b895b9;
+    }
+
+    .hamburger-menu {
+        display: block;
+    }
+}

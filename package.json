@@ -5,8 +5,7 @@
     "main": "index.js",
     "scripts": {
         "build": "tsc --project backend/tsconfig.json",
-        "dev": "tsx watch backend/src/index.ts",
-        "dev:frontend": "tsc --project frontend/tsconfig.json --watch",
+        "dev": "tsx watch ./app.ts",
         "test": "echo \"Error: no test specified\" && exit 1"
     },
     "repository": {

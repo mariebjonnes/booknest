@@ -1,0 +1,64 @@
+/* Hero section design */
+
+   #hero {
+    padding: 80px 50px;
+    background-color: #fff7d1;
+}
+
+.hero-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#hero-text {
+    max-width: 450px;
+}
+
+#hero-text h1 {
+    font-family: 'Gloock', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-align: center;
+    color: #223c2e;
+}
+
+#hero-text p {
+    font-family: 'Lora', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    line-height: 1.5;
+    text-align: center;
+    color: #223c2e;
+}
+
+#hero-image {
+    flex-shrink: 0;
+}
+
+#hero-image img {
+    max-width: 600px;
+    height: auto;
+    width: 100%;
+    object-fit: contain;
+}
+
+/* Media queries design*/
+
+@media (max-width: 650px) {
+    .hero-container {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center;
+    }
+
+    #hero-image img {
+        width: 80vw;
+        max-width: 300px;
+        height: auto;
+    }
+}
