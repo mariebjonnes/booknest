@@ -103,11 +103,8 @@ nav {
     background-color: #b895b9;
 }
 
-#login-modal.hidden {
-    display: none;
-}
-
-#login-modal {
+#login-modal,
+#signup-modal {
     position: fixed;
     inset: 0;
     background-color: rgba(0, 0, 0, 0.35);
@@ -115,6 +112,41 @@ nav {
     align-items: center;
     justify-content: center;
     z-index: 20;
+}
+#login-modal.hidden,
+#signup-modal.hidden {
+    display: none;
+}
+#signup-form {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+#signup-form label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+    font-family: 'Lora', sans-serif;
+    color: #223c2e;
+}
+#signup-form input[type='text'],
+#signup-form input[type='email'],
+#signup-form input[type='password'] {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    border: 1px solid #dac5db;
+    font-family: 'Lora', sans-serif;
+    background-color: #fff;
+}
+#signup-form input[type='text']:focus,
+#signup-form input[type='email']:focus,
+#signup-form input[type='password']:focus {
+    outline: none;
+    border-color: #b895b9;
+    box-shadow: 0 0 0 3px rgba(186, 149, 185, 0.3);
 }
 
 .login-box {
