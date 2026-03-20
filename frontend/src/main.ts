@@ -19,15 +19,15 @@ const signUpBtn = document.querySelector(
 ) as HTMLButtonElement | null
 
 const signUpModal = document.getElementById(
-    'sign-up-modal'
+    'signup-modal'
 ) as HTMLElement | null
 
 const closeSignUpBtn = document.getElementById(
-    'close-sign-up'
+    'close-signup'
 ) as HTMLButtonElement | null
 
 const signUpForm = document.getElementById(
-    'sign-up-form'
+    'signup-form'
 ) as HTMLFormElement | null
 
 const signUpErrorEl = document.getElementById(
