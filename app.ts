@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url'
 import dotenv from 'dotenv'
 import connectMongoDB from './db'
 import Review from './src/models/review'
+import authRoutes from './backend/src/routes/auth.routes.js'
 
 const projectFolder = path.dirname(fileURLToPath(import.meta.url))
 
@@ -12,6 +13,9 @@ const app = express()
 
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
+
+
+app.use(express.static(path.join(projectFolder, 'frontend')))
 
 // API-routes FÖRST (så de inte fångas av static)
 
@@ -101,16 +105,34 @@ app.delete('/books/:id/review/:reviewId', async (req, res) => {
     }
 })
 
+// Auth routes (POST /login, /register, /logout)
+app.use(authRoutes)
+
+// Serve the rest of the project (img/, css/, js/, html/, etc.)
 app.use(express.static(projectFolder))
 
-app.get('/', (req, res) => res.sendFile(path.join(projectFolder, 'html', 'index.html')))
+// Serve the frontend landing page that includes login/register modals.
+app.get('/', (req, res) =>
+    res.sendFile(path.join(projectFolder, 'frontend', 'index.html'))
+)
+
+app.get('/welcome', (req, res) =>
+    res.sendFile(path.join(projectFolder, 'frontend', 'welcome.html'))
+)
+
 app.get('/loggedin', (req, res) => res.sendFile(path.join(projectFolder, 'html', 'loggedin.html')))
 app.get('/review/:id', (req, res) => res.sendFile(path.join(projectFolder, 'html', 'review.html')))
 
 const startServer = async (): Promise<void> => {
     try {
-        await connectMongoDB()
-        console.log('Server is now connected to MongoDB')
+        try {
+            await connectMongoDB()
+            console.log('Server is now connected to MongoDB')
+        } catch (mongoError: any) {
+            // Allow the server (login/register, static UI) to run even if Mongo isn't reachable.
+            // Review routes will still return 500 if Mongo isn't connected.
+            console.error('MongoDB connection failed (continuing):', mongoError?.message)
+        }
 
         const PORT = process.env.PORT || 3000
 
@@ -120,8 +142,8 @@ const startServer = async (): Promise<void> => {
             )
         })
     } catch (error: any) {
-        console.error('Connection to MongoDB failed:', error.message)
-        process.exit(1)
+        // Shouldn't happen often, but keep server from crashing unexpectedly.
+        console.error('Server failed to start:', error.message)
     }
 }
 
