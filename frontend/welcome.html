@@ -29,11 +29,14 @@
                     <ul class="navbar">
                         <li><a href="#">About Us</a></li>
                         <li><a href="#">Contact us</a></li>
-                        <li><a href="#">My favorites</a></li>
+                        <li><a href="/favorites">My favorites</a></li>
                     </ul>
 
                     <div class="nav-btns">
-                        <button class="profile-btn">
+                        <button
+                            class="profile-btn"
+                            onclick="window.location.href='/profile'"
+                        >
                             <i class="bi bi-person-circle"></i>
                         </button>
                         <button id="sign-out-btn">Sign out</button>
