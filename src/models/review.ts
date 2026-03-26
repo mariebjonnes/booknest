@@ -1,6 +1,8 @@
+//Importerar mongoose så den kan connecta med MongoDB, schema definerar strukturen och document
+//är för typescript
 import mongoose, { Schema, Document } from 'mongoose'
 
-export interface UserReview {
+export interface UserReview extends Document {
     userName: string
     bookId: string
     rating: number
@@ -9,9 +11,7 @@ export interface UserReview {
     createdAt: Date
 }
 
-export interface UserReviewDocument extends UserReview, Document {}
-
-const reviewSchema = new Schema<UserReviewDocument>({
+const reviewSchema = new Schema<UserReview>({
     userName: {
         type: String,
         required: true
@@ -41,5 +41,5 @@ const reviewSchema = new Schema<UserReviewDocument>({
     }
 })
 
-const Review = mongoose.model<UserReviewDocument>('Review', reviewSchema)
+const Review = mongoose.model<UserReview>('Review', reviewSchema)
 export default Review
