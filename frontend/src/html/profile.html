@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Profile</title>
+        <link rel="stylesheet" href="/frontend/src/style/global.css" />
+        <link rel="stylesheet" href="/frontend/src/style/profile.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        />
+    </head>
+    <body>
+        <nav>
+            <header class="header">
+                <div class="logo-container">
+                    <a href="/" class="logo-title">BookNest</a>
+                </div>
+
+                <button class="hamburger-menu" aria-label="Meny">☰</button>
+
+                <div class="nav-container">
+                    <ul class="navbar">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                    <div class="nav-btns">
+                        <button class="log-in-btn">Log in</button>
+                        <button class="sign-up-btn">Sign up</button>
+                    </div>
+                </div>
+            </header>
+        </nav>
+
+        <section id="profile-section">
+            <div id="profile-container">
+                <div id="profile-picture">
+                    <img
+                        id="profileImg"
+                        src="/frontend/src/img/profile-pictures/profile-img1.jpg"
+                        alt="Profile Picture"
+                    />
+                </div>
+                <div id="profile-info">
+                    <h1 id="profile-title">My Profile</h1>
+                    <p class="profile-line">
+                        <strong>Username:</strong>
+                        <span id="userName">Anna Wahlström Jardh</span>
+                    </p>
+                    <p class="profile-line">
+                        <strong>Email:</strong>
+                        <span id="userEmail"
+                            >anna.wahlstrom.jardh@example.com</span
+                        >
+                    </p>
+                    <p class="profile-line">
+                        <strong>Bio:</strong>
+                        <span id="userBio"
+                            >Läser för att komma bort från vardagen.</span
+                        >
+                    </p>
+                    <p class="profile-line">
+                        <strong>Status:</strong>
+                        <span id="userStatus">Just nu: läser “...”</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="reviews-section">
+            <div class="reviews-container">
+                <h2>Books I have reviewed</h2>
+                <p id="reviewCount" class="muted"></p>
+                <div id="reviewGrid" class="review-grid"></div>
+            </div>
+        </section>
+        <footer class="footer">
+            <div class="footer-inner">
+                <span class="footer-brand">BookNest</span>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Log in</a></li>
+                    <li><a href="#">Sign up</a></li>
+                </ul>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram"
+                        ><i class="fab fa-instagram"></i
+                    ></a>
+                    <a href="#" aria-label="Facebook"
+                        ><i class="fab fa-facebook-f"></i
+                    ></a>
+                    <a href="#" aria-label="LinkedIn"
+                        ><i class="fab fa-linkedin-in"></i
+                    ></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 BookNest. All rights reserved.</p>
+            </div>
+        </footer>
+        <script src="/js/hamburgerMenu.js"></script>
+    </body>
+</html>
