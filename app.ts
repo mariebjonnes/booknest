@@ -27,6 +27,8 @@ app.use(cookieParser())
 
 app.use(express.static(path.join(projectFolder, 'frontend'), { index: false }))
 
+app.use(authRoutes)
+
 
 // Hämta bokdata från Gutendex (proxy för att undvika CORS + normalisera data)
 app.get('/api/books', async (req,res) => {
@@ -75,7 +77,9 @@ app.post('/books/:id/review', async (req, res) => {
 
 app.delete('/books/:id/review/:reviewId', async (req, res) => {
     try {
-        const deletedReview = await Review.findOneAndDelete({ reviewId: req.params.reviewId })
+        const deletedReview = await Review.findOneAndDelete({
+            reviewId: req.params.reviewId
+        })
         if (!deletedReview) {
             return res.status(404).json({ error: 'Review not found' })
         }
@@ -128,6 +132,8 @@ app.get('/', (req, res) => res.sendFile(path.join(projectFolder, 'html', 'index.
 app.get('/loggedin', (req, res) => res.sendFile(path.join(projectFolder, 'html', 'loggedin.html')))
 app.get('/review/:id', (req, res) => res.sendFile(path.join(projectFolder, 'html', 'review.html')))
 app.get('/favorites', (req,res) => res.sendFile(path.join(projectFolder, 'html', 'favorites.html')))
+app.get('/welcome', (req, res) => res.sendFile(path.join(projectFolder, 'frontend', 'welcome.html')))
+
 
 app.get('/profile', (req, res) => {
     const token = req.cookies?.token as string | undefined
@@ -162,8 +168,15 @@ app.use(express.static(projectFolder))
 
 const startServer = async (): Promise<void> => {
     try {
-        await connectMongoDB()
-        console.log('Server is now connected to MongoDB')
+        try {
+            await connectMongoDB()
+            console.log('Server is now connected to MongoDB')
+        } catch (mongoError: any) {
+            console.error(
+                'MongoDB connection failed (continuing):',
+                mongoError?.message
+            )
+        }
 
         const PORT = process.env.PORT || 3000
 
@@ -173,8 +186,7 @@ const startServer = async (): Promise<void> => {
             )
         })
     } catch (error: any) {
-        console.error('Connection to MongoDB failed:', error.message)
-        process.exit(1)
+        console.error('Server failed to start:', error.message)
     }
 }
 
