@@ -1,29 +1,39 @@
+//Läs bok-id från URL/adressen. Exempel: /review/23
 const bookIdFromPath = window.location.pathname.split('/review/')[1]?.trim()
 const bookIdFromQuery = new URLSearchParams(window.location.search).get('id')
+//Använda path först, om det inte finns så använder vi query
 const bookId = bookIdFromPath || bookIdFromQuery
 
+//Hämtar bokens detaljer från backend
 async function loadBook() {
+    //Om det inte är bok-ID i url så visas ett "Hjälpmeddelande"
     if (!bookId) {
         document.getElementById('book-title').textContent = 'Ange bok-ID i URL:en'
         document.getElementById('book-description').textContent = 'Starta servern (npm run dev) och gå till http://localhost:3000/review/1342'
         return
     }
     try {
+        //Anropa server
         const res = await fetch(`/api/books/${bookId}`)
+        //Gör om svaret till JSON
         const book = await res.json()
-
+        //Om boken inte hittas så visas ett meddelande
         if (book.error) {
             document.getElementById('book-title').textContent = 'Boken hittades inte'
             return
         }
 
+        //Visa bokens titel på sidan
         document.getElementById('book-title').textContent = book.title
 
+        //Hämtar bokens bild från HTML
         const imgEl = document.getElementById('book-cover-img')
+        //Hämtar bokens bild URL
         const coverUrl = book.formats?.['image/jpeg']
         if (coverUrl) {
             imgEl.src = coverUrl
         }
+        //Om bilden inte laddas så visas en default bild
         imgEl.onerror = () => {
             imgEl.onerror = null
             imgEl.alt = 'No book cover available'
@@ -92,6 +102,7 @@ async function loadBook() {
     }
 }
 
+//Hämtar alla recensioner för boken
 async function loadReviews() {
     try {
         const res = await fetch(`/books/${bookId}/reviews`)
@@ -102,6 +113,7 @@ async function loadReviews() {
         reviews.forEach(review => {
             const div = document.createElement('div')
             div.classList.add('review-card')
+            //Ett kort för varje recension med namn, stjärnor och datum 
             div.innerHTML = `
                 <div class="review-header">
                     <strong>${review.userName}</strong>
@@ -112,7 +124,7 @@ async function loadReviews() {
                 <small>${new Date(review.createdAt).toLocaleDateString()}</small>
             `
             list.appendChild(div)
-
+            //Papperskorg så man kan ta bort recensionen
             div.querySelector('.delete-review-btn').addEventListener('click', async () => {
             await fetch(`/books/${bookId}/review/${review.reviewId}`, { method: 'DELETE' })
             loadReviews()
@@ -123,8 +135,9 @@ async function loadReviews() {
     }
 }
 
+//Hömtar användarens betyg
 let selectedRating = 0
-
+//Klicka på stjärnor för att välja betyg och färga dom (active styrs i css)
 document.querySelectorAll('.star').forEach(star => {
     star.addEventListener('click', () => {
         selectedRating = parseInt(star.dataset.value)
@@ -136,7 +149,7 @@ document.querySelectorAll('.star').forEach(star => {
         })
     })
 })
-
+//Skicka ny recension till servern utan att sidan laddas om
 document.getElementById('review-form').addEventListener('submit', async (e) => {
     e.preventDefault()
 

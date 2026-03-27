@@ -1,12 +1,14 @@
+/* Bakgrundsfärg */
 html {
     background: linear-gradient(to bottom, #fff7d1 15%, #fffcec 35%);
     min-height: 100%;
 }
 
 body {
-    background: transparent; 
+    background: transparent;
 }
-/* Som bokrubriken på review-sidan */
+
+/* Sidrubrik (samma känsla som review-sidan)*/
 .review-page > h1 {
     font-family: 'Gloock', sans-serif;
     font-size: 2rem;
@@ -15,6 +17,7 @@ body {
     text-align: center;
 }
 
+/* Favorites boxar */
 #favorites-grid {
     display: flex;
     flex-wrap: wrap;
@@ -24,16 +27,16 @@ body {
     width: 100%;
 }
 
-.book-card {
-    width: 210px;
-}
-
 #favorites-grid > p {
     width: 100%;
     text-align: center;
 }
 
-/* Kvadrat med bild + hjärta ovanpå */
+.book-card {
+    width: 210px;
+}
+
+/* Hjärta, bild */
 .book-card-cover {
     position: relative;
     width: 210px;
@@ -58,7 +61,6 @@ body {
     display: block;
 }
 
-/* Hjärta */
 .remove-favorite-btn {
     position: absolute;
     top: 10px;

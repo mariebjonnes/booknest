@@ -5,6 +5,9 @@ import dotenv from 'dotenv'
 import connectMongoDB from './db.js'
 import Review from './src/models/review.js'
 import Favorite from './src/models/favorite.js'
+import authRoutes from './backend/src/routes/auth.routes.js'
+import cookieParser from 'cookie-parser'
+import { verifyToken } from './backend/src/services/auth.service.js'
 
 const projectFolder = path.dirname(fileURLToPath(import.meta.url))
 
@@ -20,6 +23,9 @@ const app = express()
 
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
+app.use(cookieParser())
+
+app.use(express.static(path.join(projectFolder, 'frontend'), { index: false }))
 
 
 // Hämta bokdata från Gutendex (proxy för att undvika CORS + normalisera data)
@@ -115,11 +121,42 @@ app.delete('/api/favorites/:userId/:bookId', async (req,res) => {
     }
 })
 
+
+
 //Vilken HTML sida som ska visas beroende på vilken route man besöker
 app.get('/', (req, res) => res.sendFile(path.join(projectFolder, 'html', 'index.html')))
 app.get('/loggedin', (req, res) => res.sendFile(path.join(projectFolder, 'html', 'loggedin.html')))
 app.get('/review/:id', (req, res) => res.sendFile(path.join(projectFolder, 'html', 'review.html')))
 app.get('/favorites', (req,res) => res.sendFile(path.join(projectFolder, 'html', 'favorites.html')))
+
+app.get('/profile', (req, res) => {
+    const token = req.cookies?.token as string | undefined
+ 
+    if (token) {
+        try {
+            verifyToken(token)
+            return res.sendFile(
+                path.join(projectFolder, 'html', 'loggedin.html')
+            )
+        } catch {}
+    }
+    return res.redirect('/')
+})
+ 
+app.get('/favorites', (req, res) => {
+    const token = req.cookies?.token as string | undefined
+ 
+    if (token) {
+        try {
+            verifyToken(token)
+            return res.sendFile(
+                path.join(projectFolder, 'html', 'loggedin.html')
+            )
+        } catch {}
+    }
+ 
+    return res.redirect('/')
+})
 
 app.use(express.static(projectFolder))
 

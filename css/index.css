@@ -17,6 +17,7 @@ body {
     max-width: 1200px;
     margin: 0 auto;
 }
+
 #hero-text {
     max-width: 450px;
 }
@@ -59,6 +60,7 @@ body {
     object-fit: contain;
 }
 
+/* Popular books sektion - karuseller */
 #books {
     padding: 15px 0px;
     background: linear-gradient(to bottom, #fff7d1 0%, #fffcec 15%);
@@ -84,11 +86,6 @@ body {
     animation-play-state: paused;
 }
 
-@keyframes scroll-carousel {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
-
 #books-grid-2 {
     display: flex;
     gap: 24px;
@@ -99,6 +96,11 @@ body {
 
 #books-grid-2:hover {
     animation-play-state: paused;
+}
+
+@keyframes scroll-carousel {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
 }
 
 @keyframes scroll-carousel-reverse {
@@ -134,14 +136,21 @@ body {
     color: #666;
 }
 
-@media (max-width: 650px) {
+/* Media queries design*/
+
+@media (max-width: 768px) {
     #hero {
-        padding: 80px 20px 30px;
+        padding: 100px 20px 28px;
     }
 
     .hero-container {
         flex-direction: column;
-        gap: 30px;
+        gap: 14px;
+        align-items: center;
+    }
+
+    #hero-text {
+        margin-top: 12px;
     }
 
     #hero-text h1 {
@@ -150,10 +159,12 @@ body {
 
     #hero-text p {
         font-size: 1rem;
+        margin-bottom: 0px;
     }
 
     #hero-image {
         width: 100%;
+        margin-top: -40px;
     }
 
     #hero-image img {
@@ -167,20 +178,5 @@ body {
 
     #books h2 {
         font-size: 1.5rem;
-    }
-
-    .footer-inner {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .footer-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-    }
-
-    .footer-social {
-        justify-content: center;
     }
 }

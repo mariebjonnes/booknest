@@ -1,24 +1,32 @@
+//Hämtar användarens id från LocalStorage
 const userId = localStorage.getItem('userId')
+//Hämtar rutnätet för favoriter från HTML
 const grid = document.getElementById('favorites-grid')
 
+
 if (!userId) {
+    //Om användaren inte är inloggad så visas ett meddelande
     grid.innerHTML = '<p>You need to log in to see your favorites.</p>'
 } else {
+    //Ta bara bort favorit om man klickar på hjärtknappen
     grid.addEventListener('click', async (e) => {
         const btn = e.target.closest('button[data-book-id]')
         if (!btn) return
         try {
+            //Ta bort favorit från backend
             const res = await fetch(
                 `/api/favorites/${userId}/${encodeURIComponent(btn.dataset.bookId)}`,
                 { method: 'DELETE' }
             )
             if (!res.ok) throw new Error()
+            //Om det lyckas, ta bort favorit från sidan
             btn.closest('.book-card')?.remove()
         } catch {
             alert('Could not remove favorite.')
         }
     })
 
+    //Hämtar alla favoriter till användaren
     fetch(`/api/favorites/${userId}`)
         .then((res) => {
             if (!res.ok) throw new Error()
@@ -30,6 +38,7 @@ if (!userId) {
                 grid.innerHTML = '<p>You have no favorites yet.</p>'
                 return
             }
+            //Skapar ett kort för varje favorit 
             list.forEach((f) => {
                 const card = document.createElement('div')
                 card.classList.add('book-card')
@@ -47,6 +56,7 @@ if (!userId) {
                         <h3 class="book-title"></h3>
                         <p class="book-author"></p>
                     </a>`
+                //Fyll i bild, titel och författare från API 
                 card.querySelector('.book-cover').src = f.coverUrl || ''
                 card.querySelector('.book-cover').alt = f.title
                 card.querySelector('.book-title').textContent = f.title

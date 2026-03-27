@@ -1,3 +1,6 @@
+/* =============================================================================
+   Fonts
+   ============================================================================= */
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Oswald:wght@200..700&display=swap');
 
 @import url('https://fonts.googleapis.com/css2?family=Birthstone&display=swap');
@@ -144,7 +147,7 @@ nav {
     color: #223c2e;
     padding: 12px 40px 10px;
 }
- 
+
 .footer-inner {
     display: flex;
     align-items: center;
@@ -153,12 +156,12 @@ nav {
     gap: 12px;
     padding-bottom: 10px;
 }
- 
+
 .footer-brand {
     font-size: 1rem;
     font-weight: 500;
 }
- 
+
 .footer-links {
     display: flex;
     gap: 20px;
@@ -166,23 +169,23 @@ nav {
     margin: 0;
     padding: 0;
 }
- 
+
 .footer-links a {
     text-decoration: none;
     color: #4a6356;
     font-size: 0.82rem;
 }
- 
+
 .footer-links a:hover {
     color: #223c2e;
 }
- 
+
 .footer-social {
     display: flex;
     gap: 8px;
     align-items: center;
 }
- 
+
 .footer-social a {
     width: 28px;
     height: 28px;
@@ -196,16 +199,16 @@ nav {
     color: #223c2e;
     font-size: 13px;
 }
- 
+
 .footer-social a:hover {
     background: #b895b9;
 }
- 
+
 .footer-bottom {
     border-top: 1px solid #e0d9b0;
     padding-top: 8px;
 }
- 
+
 .footer-bottom p {
     font-size: 0.72rem;
     color: #7a9384;
@@ -214,16 +217,16 @@ nav {
 
 /* Media queries design */
 
-@media (max-width: 650px) {
-
+@media (max-width: 768px) {
     .logo-container {
         min-width: 0;
     }
+
     .header {
         padding: 12px 12px;
         gap: 8px;
     }
-    
+
     .nav-container {
         display: none;
         flex-direction: column;
@@ -273,6 +276,7 @@ nav {
     .navbar a:hover {
         border-bottom: 3px solid #dac5db;
     }
+
     .nav-mobile-extras {
         display: flex;
         flex-direction: column;
@@ -333,5 +337,20 @@ nav {
         align-items: center;
         gap: 10px;
         padding: 10px 0;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .footer-social {
+        justify-content: center;
     }
 }
