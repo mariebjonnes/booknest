@@ -5,38 +5,36 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>BookNest</title>
         <link rel="stylesheet" href="/css/global.css" />
-<link rel="stylesheet" href="/css/index.css" />
+        <link rel="stylesheet" href="/css/index.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        />
     </head>
     <body>
-        <body>
-            <div id="loading-screen">
-                <div class="loading-book">📖</div>
-                <p>Laddar bok...</p>
-            </div>
-        
             <nav>
-                ...
-        <nav>
-            <header class="header">
-                <div class="logo-container">
-                    <a href="/" class="logo-title">BookNest</a>
-                </div>
-
-                <button class="hamburger-menu" aria-label="Meny">☰</button>
-
-                <div class="nav-container">
-                    <ul class="navbar">
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Contact us</a></li>
-                    </ul>
-                    <div class="nav-btns">
+                <header class="header">
+                    <div class="logo-container">
+                        <img src="/img/book_logo.png" alt="BookNest logo" class="logo-img" />
+                        <a href="/html/index.html" class="logo-title">BookNest</a>
+                    </div>
+            
+                    <div class="nav-container">
+                        <ul class="navbar">
+                            <li><a href="/html/index.html">Home</a></li>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Contact us</a></li>
+                        </ul>
+                        <div class="mobile-btns">
+                            <button class="log-in-btn">Log in</button>
+                            <button class="sign-up-btn">Sign up</button>
+                        </div>
+                    </div>
+                    <div class="nav-icons">
                         <button class="log-in-btn">Log in</button>
                         <button class="sign-up-btn">Sign up</button>
+                        <button class="hamburger-menu" aria-label="Meny">☰</button>
                     </div>
-                </div>
-            </header>
-        </nav>
+                </header>
+            </nav>
 
         <section id="hero">
             <div class="hero-container">
@@ -53,6 +51,41 @@
                 </div>
             </div>
         </section>
+
+        <section id="books">
+            <h2>Popular Books</h2>
+            <div id="books-grid"></div>
+            <div id="books-grid-2"></div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-inner">
+                <span class="footer-brand">BookNest</span>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Log in</a></li>
+                    <li><a href="#">Sign up</a></li>
+                </ul>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram"
+                        ><i class="fab fa-instagram"></i
+                    ></a>
+                    <a href="#" aria-label="Facebook"
+                        ><i class="fab fa-facebook-f"></i
+                    ></a>
+                    <a href="#" aria-label="LinkedIn"
+                        ><i class="fab fa-linkedin-in"></i
+                    ></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 BookNest. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script src="/js/index.js"></script>
         <script src="/js/hamburgerMenu.js"></script>
     </body>
 </html>

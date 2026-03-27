@@ -1,6 +1,6 @@
 import type { UserReview } from './models/review.js'
 
-const review: UserReview = {
+const review: Pick<UserReview, 'userName' | 'bookId' | 'rating' | 'reviewText' | 'reviewId' | 'createdAt'> = {
     userName: 'John Doe',
     bookId: '123',
     rating: 4,

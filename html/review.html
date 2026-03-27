@@ -1,103 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Booknest - Review</title>
-        <link rel="stylesheet" href="/css/global.css" />
-        <link rel="stylesheet" href="/css/review.css" />
-        <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booknest - Review</title>
+    <!-- Bootstrap länkar -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+/>
+    <!-- Css länkar -->
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/review.css">
+    <!-- Länk till footer -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
         />
-        <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
-        />
-    </head>
-    <body>
-        <div id="loading-screen">
-            <div class="loading-book">📖</div>
-            <p>Laddar bok...</p>
-        </div>
-        <nav>
-            <header class="header">
-                <div class="logo-container">
-                    <a href="/" class="logo-title">BookNest</a>
-                </div>
-                <button class="hamburger-menu" aria-label="Meny">☰</button>
-                <div class="nav-container">
-                    <ul class="navbar">
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Contact us</a></li>
-                        <li><a href="#">My favorites</a></li>
-                    </ul>
-                    <div class="nav-btns">
-                        <button class="profile-btn">
-                            <i class="bi bi-person-circle"></i>
-                        </button>
-                        <button class="sign-out-btn" id="sign-out-btn">
-                            Sign out
-                        </button>
-                    </div>
-                </div>
-            </header>
-        </nav>
+</head>
+<body>
+    <div id="loading-screen" class="loading-overlay">
+        <div class="loading-book">📖</div>
+    </div>
+    <nav>
+        <header class="header">
+            <div class="logo-container">
+                <img src="/img/book_logo.png" alt="BookNest logo" class="logo-img" />
+                <a href="/html/index.html" class="logo-title">BookNest</a>
+            </div>
 
-        <main class="review-page">
-            <section class="book-detail">
-                <div class="book-cover">
-                    <img
-                        id="book-cover-img"
-                        src=""
-                        alt="Picture of book cover"
-                    />
+            <div class="nav-container">
+                <ul class="navbar">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact us</a></li>
+                </ul>
+                <div class="nav-mobile-extras">
+                    <a href="/favorites" class="favorites-btn nav-mobile-action"><i class="bi bi-heart-fill"></i> Favorites</a>
+                    <button type="button" class="profile-btn nav-mobile-action" onclick="window.location.href='/profile'"><i class="bi bi-person-circle"></i> Profile</button>
+                    <button type="button" class="sign-out-btn nav-mobile-action">Sign out</button>
                 </div>
-                <div class="book-info">
-                    <h1 id="book-title"></h1>
-                    <p class="book-author" id="book-author"></p>
-                    <p class="book-description" id="book-description"></p>
-                    <p class="book-subjects" id="book-subjects"></p>
-                    <p class="book-pages" id="book-pages"></p>
-                    <p class="book-published" id="book-published"></p>
-                </div>
-            </section>
+            </div>
+
+            <div class="nav-icons">
+                <a href="/favorites" class="favorites-btn" aria-label="Favorites"><i class="bi bi-heart-fill"></i></a>
+                <button type="button" class="profile-btn" aria-label="Profile" onclick="window.location.href='/profile'"><i class="bi bi-person-circle"></i></button>
+                <button type="button" class="sign-out-btn" id="sign-out-btn">Sign out</button>
+                <button type="button" class="hamburger-menu" aria-label="Meny">☰</button>
+            </div>
+        </header>
+    </nav>
+
+    <main class="review-page">
+        <section class="book-detail">
+            <div class="book-cover">
+                <img id="book-cover-img" src="" alt="Bokomslag" />
+            </div>
+            <div class="book-info">
+                <h1 id="book-title">Laddar bok...</h1>
+                <p class="book-author" id="book-author"></p>
+                <p class="book-description" id="book-description"></p>
+                <p class="book-subjects" id="book-subjects"></p>
+                <p class="book-pages" id="book-pages"></p>
+                <p class="book-published" id="book-published"></p>
+            </div>
+        </section>
 
             <section class="review-section">
                 <h2>Reviews</h2>
 
-                <form id="review-form" class="review-form">
-                    <input
-                        type="text"
-                        name="userName"
-                        placeholder="Your name"
-                        required
-                    />
-                    <div class="star-rating">
-                        <span class="star" data-value="1">&#9733;</span>
-                        <span class="star" data-value="2">&#9733;</span>
-                        <span class="star" data-value="3">&#9733;</span>
-                        <span class="star" data-value="4">&#9733;</span>
-                        <span class="star" data-value="5">&#9733;</span>
-                    </div>
-                    <input type="hidden" name="rating" id="rating-value" />
-                    <textarea
-                        name="reviewText"
-                        placeholder="Write your review here"
-                        required
-                    ></textarea>
-                    <button type="submit" class="submit-review-btn">
-                        Submit Review
-                    </button>
-                </form>
+            <form id="review-form" class="review-form">
+                <input type="text" name="userName" placeholder="Your name" required/>
+                <div class="star-rating">
+                    <span class="star" data-value="1">&#9733;</span>
+                    <span class="star" data-value="2">&#9733;</span>
+                    <span class="star" data-value="3">&#9733;</span>
+                    <span class="star" data-value="4">&#9733;</span>
+                    <span class="star" data-value="5">&#9733;</span>
+                </div>
+                <input type="hidden" name="rating" id="rating-value" />
+                <textarea name="reviewText" placeholder="Write your review here" required></textarea>
+                <button type="submit" class="submit-review-btn">Submit Review</button>
+            </form>
 
-                <div id="reviews-list"></div>
-            </section>
-        </main>
+            <div id="reviews-list"></div>
+        </section>
+    </main>
 
-        <!-- Javascript koppling -->
-        <script src="/js/hamburgerMenu.js"></script>
-        <script src="/js/review.js"></script>
-        <script src="/frontend/dist/welcome.js"></script>
-    </body>
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-brand">BookNest</span>
+            <ul class="footer-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Log in</a></li>
+                <li><a href="#">Sign up</a></li>
+            </ul>
+            <div class="footer-social">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 BookNest. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Javascript koppling -->
+    <script src="/js/hamburgerMenu.js"></script>
+    <script src="/js/review.js"></script>
+    <script src="/frontend/dist/welcome.js"></script>
+</body>
 </html>
