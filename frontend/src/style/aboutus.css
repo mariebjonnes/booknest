@@ -1,0 +1,76 @@
+/* About Us section design */
+html {
+    background: linear-gradient(to bottom, #fff7d1 15%, #fffcec 35%);
+    min-height: 100%;
+}
+
+body {
+    background: transparent;
+}
+
+#about-us {
+    padding: 80px 60px;
+    /* background-color: #fffcec; */
+}
+
+.about-us-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    max-width: 1200px;
+    margin: auto;
+    padding-top: 40px;
+}
+
+#our-story {
+    max-width: 450px;
+}
+
+#our-story h1 {
+    font-family: 'Gloock', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-align: center;
+    color: #223c2e;
+}
+
+#our-story p {
+    font-family: 'Lora', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    line-height: 1.5;
+    text-align: center;
+    color: #223c2e;
+}
+
+#about-us-image {
+    flex-shrink: 0;
+}
+
+#about-us-image img {
+    max-width: 700px;
+    height: 510px;
+    width: 100%;
+    object-fit: contain;
+    border-radius: 20px;
+    border: 1px solid #e6dcc2;
+    box-shadow: 0 14px 30px rgba(34, 60, 46, 0.22);
+}
+
+/* Media queries design*/
+
+@media (max-width: 650px) {
+    .about-us-container {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center;
+    }
+
+    #about-us-image img {
+        width: 80vw;
+        max-width: 300px;
+        height: auto;
+    }
+}

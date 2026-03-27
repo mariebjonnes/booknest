@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Contact</title>
+        <link rel="stylesheet" href="/frontend/src/style/global.css" />
+        <link rel="stylesheet" href="/frontend/src/style/contact.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        />
+    </head>
+    <body>
+        <nav>
+            <header class="header">
+                <div class="logo-container">
+                    <a href="/" class="logo-title">BookNest</a>
+                </div>
+
+                <button class="hamburger-menu" aria-label="Meny">☰</button>
+
+                <div class="nav-container">
+                    <ul class="navbar">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                    <div class="nav-btns">
+                        <button class="log-in-btn">Log in</button>
+                        <button class="sign-up-btn">Sign up</button>
+                    </div>
+                </div>
+            </header>
+        </nav>
+
+        <section id="contact">
+            <div class="contact-container">
+                <div id="contact-text">
+                    <h1>Contact Us</h1>
+                    <p>
+                        We would love to hear from you! Whether you have
+                        questions, feedback, or just want to say hello, feel
+                        free to reach out to us. You can contact us through the
+                        form below or connect with us on our social media
+                        channels.
+                    </p>
+                </div>
+                <div id="contact-image">
+                    <img
+                        src="/frontend/src/img/contact3.jpg"
+                        alt="Contact Picture"
+                    />
+                </div>
+                <div id="form-container">
+                    <form id="contact-form">
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Your Name"
+                            required
+                        />
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Your Email"
+                            required
+                        />
+                        <textarea
+                            name="message"
+                            placeholder="Your Message"
+                            required
+                        ></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <footer class="footer">
+            <div class="footer-inner">
+                <span class="footer-brand">BookNest</span>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Log in</a></li>
+                    <li><a href="#">Sign up</a></li>
+                </ul>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram"
+                        ><i class="fab fa-instagram"></i
+                    ></a>
+                    <a href="#" aria-label="Facebook"
+                        ><i class="fab fa-facebook-f"></i
+                    ></a>
+                    <a href="#" aria-label="LinkedIn"
+                        ><i class="fab fa-linkedin-in"></i
+                    ></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 BookNest. All rights reserved.</p>
+            </div>
+        </footer>
+        <script src="/js/hamburgerMenu.js"></script>
+    </body>
+</html>
