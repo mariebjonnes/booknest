@@ -6,6 +6,7 @@ fetch('/api/books')
     const grid1 = document.getElementById('books-grid')
     //Andra karusell rad
     const grid2 = document.getElementById('books-grid-2')
+    //Delar bok listan i två olika delar så man kan ha två karuseller
     const half = Math.ceil(data.results.length / 2)
 
     data.results.forEach((book, i) => {
