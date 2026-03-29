@@ -155,7 +155,13 @@ app.get('/profile', (req, res) => {
         try {
             verifyToken(token)
             return res.sendFile(
-                path.join(projectFolder, 'html', 'loggedin.html')
+                path.join(
+                    projectFolder,
+                    'frontend',
+                    'src',
+                    'html',
+                    'profile.html'
+                )
             )
         } catch {}
     }

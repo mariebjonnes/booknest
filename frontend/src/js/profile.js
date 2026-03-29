@@ -48,4 +48,18 @@ document.addEventListener('DOMContentLoaded', () => {
             )
             .join('')
     }
+
+    document.querySelectorAll('.sign-out-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const logout = await fetch('/logout', {
+                method: 'POST',
+                credentials: 'include'
+            })
+            if (logout.ok) {
+                localStorage.removeItem('userId')
+                sessionStorage.removeItem('username')
+                window.location.href = '/'
+            }
+        })
+    })
 })
