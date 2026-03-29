@@ -54,7 +54,7 @@ const login = async (req: Request, res: Response) => {
     }
 
     try {
-        const token = await loginUser(username, password)
+        const { token, userId } = await loginUser(username, password)
 
         res.cookie('token', token, {
             httpOnly: true, // cookie kan inte nås av JavaScript. Bra säkert.
@@ -63,7 +63,7 @@ const login = async (req: Request, res: Response) => {
             maxAge: 3600000 // 1 timme
         })
 
-        res.json({ message: `Welcome, ${username}!` })
+        res.json({ message: `Welcome, ${username}!`, userId })
     } catch (error) {
         if (
             error instanceof Error &&

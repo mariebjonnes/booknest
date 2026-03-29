@@ -129,9 +129,22 @@ app.delete('/api/favorites/:userId/:bookId', async (req,res) => {
 
 //Vilken HTML sida som ska visas beroende på vilken route man besöker
 app.get('/', (req, res) => res.sendFile(path.join(projectFolder, 'html', 'index.html')))
+app.get('/home', (req, res) =>
+    res.sendFile(path.join(projectFolder, 'html', 'index.html'))
+)
 app.get('/loggedin', (req, res) => res.sendFile(path.join(projectFolder, 'html', 'loggedin.html')))
 app.get('/review/:id', (req, res) => res.sendFile(path.join(projectFolder, 'html', 'review.html')))
 app.get('/favorites', (req,res) => res.sendFile(path.join(projectFolder, 'html', 'favorites.html')))
+app.get('/contact', (req, res) =>
+    res.sendFile(
+        path.join(projectFolder, 'frontend', 'src', 'html', 'contact.html')
+    )
+)
+app.get('/about', (req, res) =>
+    res.sendFile(
+        path.join(projectFolder, 'frontend', 'src', 'html', 'aboutus.html')
+    )
+)
 app.get('/welcome', (req, res) => res.sendFile(path.join(projectFolder, 'frontend', 'welcome.html')))
 
 

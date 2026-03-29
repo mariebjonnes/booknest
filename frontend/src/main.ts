@@ -1,6 +1,6 @@
-const loginBtn = document.querySelector(
-    '.log-in-btn'
-) as HTMLButtonElement | null
+const loginBtns = document.querySelectorAll(
+    '.log-in-btn, [data-open-modal="login"]'
+)
 const loginModal = document.getElementById('login-modal') as HTMLElement | null
 const closeBtn = document.getElementById(
     'close-login'
@@ -14,9 +14,9 @@ const submitButton = document.querySelector(
     '#login-form button[type="submit"]'
 ) as HTMLButtonElement | null
 
-const signUpBtn = document.querySelector(
-    '.sign-up-btn'
-) as HTMLButtonElement | null
+const signUpBtns = document.querySelectorAll(
+    '.sign-up-btn, [data-open-modal="signup"]'
+)
 
 const signUpModal = document.getElementById(
     'signup-modal'
@@ -34,9 +34,12 @@ const signUpErrorEl = document.getElementById(
     'signup-error'
 ) as HTMLElement | null
 
-// Öppnar min signup-modal
-signUpBtn?.addEventListener('click', () => {
-    signUpModal?.classList.remove('hidden')
+// Öppnar signup-modal (alla knappar — desktop har egna knappar i .nav-icons)
+signUpBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+        e.preventDefault()
+        signUpModal?.classList.remove('hidden')
+    })
 })
 
 // Stänger min signup-modal
@@ -73,7 +76,10 @@ signUpForm?.addEventListener('submit', async (event) => {
         // Om registrering lyckas:
 
         signUpModal?.classList.add('hidden')
-        messageEl!.textContent = 'Registration successful! Please log in.'
+        if (messageEl) {
+            messageEl.textContent = 'Registration successful! Please log in.'
+            messageEl.hidden = false
+        }
     } catch {
         signUpErrorEl.textContent = 'An error occurred during registration'
     }
@@ -81,8 +87,11 @@ signUpForm?.addEventListener('submit', async (event) => {
 
 // Inte klar men snart klar. In progress.
 
-loginBtn?.addEventListener('click', () => {
-    loginModal?.classList.remove('hidden')
+loginBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+        e.preventDefault()
+        loginModal?.classList.remove('hidden')
+    })
 })
 closeBtn?.addEventListener('click', () => {
     loginModal?.classList.add('hidden')
@@ -109,8 +118,11 @@ loginForm?.addEventListener('submit', async (event) => {
             errorEl.textContent = data.message || 'Login failed'
             return
         }
+        if (data.userId != null) {
+            localStorage.setItem('userId', String(data.userId))
+        }
         sessionStorage.setItem('username', username)
-        window.location.href = '/welcome'
+        window.location.href = '/home'
     } catch {
         errorEl.textContent = 'An error occurred while logging in'
     } finally {

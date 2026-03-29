@@ -75,7 +75,7 @@ export const loginUser = async (username: string, password: string) => {
                 expiresIn: '1h'
             }
         )
-        return token
+        return { token, userId: user.user_id }
     } catch (error) {
         console.error('Error in loginUser:', error)
         throw error
