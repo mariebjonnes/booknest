@@ -1,0 +1,357 @@
+/* =============================================================================
+   Fonts
+   ============================================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Oswald:wght@200..700&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Birthstone&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Gloock&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #fffcec;
+}
+
+/* Navbar design*/
+
+nav {
+    position: fixed;
+    isolation: isolate;
+    width: 100%;
+    z-index: 9;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff7d1;
+    position: relative;
+    padding: 15px 40px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.5rem;
+    font-weight: 450;
+    font-family: 'Lora', sans-serif;
+    min-width: 200px;
+}
+
+.logo-container a {
+    text-decoration: none;
+    color: #223c2e;
+    cursor: pointer;
+}
+
+.logo-img {
+    height: 45px;
+    width: auto;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.navbar {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    position: static;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #223c2e;
+    cursor: pointer;
+    font-family: 'Lora', sans-serif;
+    font-weight: 450;
+    font-size: 1.2rem;
+}
+
+.navbar a:hover {
+    border-bottom: 3px solid #dac5db;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 200px;
+    justify-content: flex-end;
+}
+
+.log-in-btn,
+.sign-up-btn,
+.profile-btn,
+.sign-out-btn,
+.favorites-btn {
+    background-color: #dac5db;
+    color: black;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    font-family: 'Lora', sans-serif;
+    border: none;
+    transition: 0.3s;
+}
+
+.log-in-btn:hover,
+.sign-up-btn:hover,
+.profile-btn:hover,
+.sign-out-btn:hover,
+.favorites-btn:hover {
+    background-color: #b895b9;
+}
+
+.hamburger-menu {
+    display: none;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-btns {
+    display: none;
+}
+
+.nav-mobile-extras {
+    display: none;
+}
+
+/* Footer design */
+.footer {
+    margin-top: auto;
+    background: #fff7d1;
+    border-top: 1px solid #e0d9b0;
+    font-family: 'Lora', serif;
+    color: #223c2e;
+    padding: 12px 40px 10px;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 10px;
+}
+
+.footer-brand {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #4a6356;
+    font-size: 0.82rem;
+}
+
+.footer-links a:hover {
+    color: #223c2e;
+}
+
+.footer-social {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.footer-social a {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #dac5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    text-decoration: none;
+    color: #223c2e;
+    font-size: 13px;
+}
+
+.footer-social a:hover {
+    background: #b895b9;
+}
+
+.footer-bottom {
+    border-top: 1px solid #e0d9b0;
+    padding-top: 8px;
+}
+
+.footer-bottom p {
+    font-size: 0.72rem;
+    color: #7a9384;
+    margin: 0;
+}
+
+/* Media queries design */
+
+@media (max-width: 768px) {
+    .logo-container {
+        min-width: 0;
+    }
+
+    .header {
+        padding: 12px 12px;
+        gap: 8px;
+    }
+
+    .nav-container {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #fff7d1;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 10;
+        padding-left: 16px;
+        padding-right: 16px;
+        box-sizing: border-box;
+    }
+
+    .nav-container.open {
+        display: flex;
+    }
+
+    .navbar {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        background: transparent;
+        position: static;
+        transform: none;
+        gap: 5px;
+        z-index: 11;
+    }
+
+    .navbar li {
+        margin: 6px 0;
+        text-align: center;
+        padding: 0;
+    }
+
+    .navbar a {
+        display: block;
+        width: 100%;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        padding: 8px 0;
+        transition: border-bottom 0.2s;
+        text-align: center;
+        background: transparent;
+    }
+
+    .navbar a:hover {
+        border-bottom: 3px solid #dac5db;
+    }
+
+    .nav-mobile-extras {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        max-width: 260px;
+        margin: 0 auto;
+        padding: 12px 8px 8px;
+        margin-top: 8px;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        box-sizing: border-box;
+    }
+
+    .nav-mobile-extras .favorites-btn,
+    .nav-mobile-extras .profile-btn,
+    .nav-mobile-extras .sign-out-btn {
+        width: auto;
+        min-width: 160px;
+        max-width: 90vw;
+        padding: 8px 14px;
+        justify-content: center;
+        text-align: center;
+        text-decoration: none;
+        box-sizing: border-box;
+    }
+
+    .nav-mobile-extras .favorites-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .nav-icons .sign-out-btn,
+    .nav-icons .log-in-btn,
+    .nav-icons .sign-up-btn,
+    .nav-icons .favorites-btn,
+    .nav-icons .profile-btn {
+        display: none;
+    }
+
+    .nav-icons {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        flex-shrink: 0;
+    }
+
+    .hamburger-menu {
+        display: block;
+    }
+
+    .mobile-btns {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+}
