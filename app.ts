@@ -2,27 +2,27 @@ import express from 'express'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import dotenv from 'dotenv'
-import connectMongoDB from './db.js'
-import Review from './src/models/review.js'
-import authRoutes from './backend/src/routes/auth.routes.js'
+import connectMongoDB from './backend/mongodb.js'
+import Review from './backend/models/review.js'
+import authRoutes from './backend/routes/auth.routes.js'
 import cookieParser from 'cookie-parser'
-import { verifyToken } from './backend/src/services/auth.service.js'
-import bookRoutes from './src/routes/books.js'
-import authorRoutes from './src/routes/authors.js'
-import genreRoutes from './src/routes/genres.js'
-import favoriteRoutes from './src/routes/favorites.js'
-import pool from './src/db.js'
+import { verifyToken } from './backend/services/auth.service.js'
+import bookRoutes from './backend/routes/books.js'
+import authorRoutes from './backend/routes/authors.js'
+import genreRoutes from './backend/routes/genres.js'
+import favoriteRoutes from './backend/routes/favorites.js'
+import pool from './backend/db.js'
 
 dotenv.config()
 
-const projectFolder = path.dirname(fileURLToPath(import.meta.url))
+const projectFolder = process.cwd()
 const app = express()
 
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 app.use(cookieParser())
 
-app.use(express.static(path.join(projectFolder, 'frontend'), { index: false }))
+app.use(express.static(path.join(projectFolder, 'public'), { index: false }))
 
 app.use(authRoutes)
 
@@ -31,7 +31,6 @@ app.use('/api/authors', authorRoutes)
 app.use('/api/genres', genreRoutes)
 app.use('/api/favorites', favoriteRoutes)
 
-/* MongoDB — Reviews */
 app.get('/books/:id/reviews', async (req, res) => {
     try {
         const reviews = await Review.find({ bookId: req.params.id })
@@ -82,34 +81,33 @@ app.delete('/books/:id/review/:reviewId', async (req, res) => {
     }
 })
 
-/* HTML-sidor */
 app.get('/', (req, res) =>
-    res.sendFile(path.join(projectFolder, 'html', 'index.html'))
+    res.sendFile(path.join(projectFolder, 'public', 'html', 'index.html'))
 )
 app.get('/home', (req, res) =>
-    res.sendFile(path.join(projectFolder, 'html', 'index.html'))
+    res.sendFile(path.join(projectFolder, 'public', 'html', 'index.html'))
 )
 app.get('/loggedin', (req, res) =>
-    res.sendFile(path.join(projectFolder, 'html', 'loggedin.html'))
+    res.sendFile(path.join(projectFolder, 'public', 'html', 'loggedin.html'))
 )
 app.get('/review/:id', (req, res) =>
-    res.sendFile(path.join(projectFolder, 'html', 'review.html'))
+    res.sendFile(path.join(projectFolder, 'public', 'html', 'review.html'))
 )
 app.get('/favorites', (req, res) =>
-    res.sendFile(path.join(projectFolder, 'html', 'favorites.html'))
+    res.sendFile(path.join(projectFolder, 'public', 'html', 'favorites.html'))
 )
 app.get('/contact', (req, res) =>
     res.sendFile(
-        path.join(projectFolder, 'frontend', 'src', 'html', 'contact.html')
+        path.join(projectFolder, 'public', 'html', 'contact.html')
     )
 )
 app.get('/about', (req, res) =>
     res.sendFile(
-        path.join(projectFolder, 'frontend', 'src', 'html', 'aboutus.html')
+        path.join(projectFolder, 'public', 'html', 'aboutus.html')
     )
 )
 app.get('/welcome', (req, res) =>
-    res.sendFile(path.join(projectFolder, 'frontend', 'welcome.html'))
+    res.sendFile(path.join(projectFolder, 'public', 'html', 'welcome.html'))
 )
 
 app.get('/profile', (req, res) => {
@@ -119,20 +117,12 @@ app.get('/profile', (req, res) => {
         try {
             verifyToken(token)
             return res.sendFile(
-                path.join(
-                    projectFolder,
-                    'frontend',
-                    'src',
-                    'html',
-                    'profile.html'
-                )
+                path.join(projectFolder, 'public', 'html', 'profile.html')
             )
         } catch {}
     }
     return res.redirect('/')
 })
-
-app.use(express.static(projectFolder))
 
 const startServer = async (): Promise<void> => {
     try {

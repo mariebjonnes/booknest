@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Contact — BookNest</title>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        />
+        <link rel="stylesheet" href="/css/global.css" />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/contact.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        />
+    </head>
+    <body>
+        <nav data-contact-nav="guest">
+            <header class="header">
+                <div class="logo-container">
+                    <img
+                        src="/img/book_logo.png"
+                        alt="BookNest logo"
+                        class="logo-img"
+                    />
+                    <a href="/home" class="logo-title">BookNest</a>
+                </div>
+
+                <div class="nav-container">
+                    <ul class="navbar">
+                        <li><a href="/home">Home</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li>
+                            <a href="/contact"
+                                >Contact us</a
+                            >
+                        </li>
+                    </ul>
+                    <div class="mobile-btns">
+                        <button type="button" class="log-in-btn">Log in</button>
+                        <button type="button" class="sign-up-btn">
+                            Sign up
+                        </button>
+                    </div>
+                </div>
+                <div class="nav-icons">
+                    <button type="button" class="log-in-btn">Log in</button>
+                    <button type="button" class="sign-up-btn">Sign up</button>
+                    <button type="button" class="hamburger-menu" aria-label="Meny">
+                        ☰
+                    </button>
+                </div>
+            </header>
+        </nav>
+
+        <nav data-contact-nav="auth" hidden>
+            <header class="header">
+                <div class="logo-container">
+                    <img
+                        src="/img/book_logo.png"
+                        alt="BookNest logo"
+                        class="logo-img"
+                    />
+                    <a href="/home" class="logo-title">BookNest</a>
+                </div>
+                <div class="nav-container">
+                    <ul class="navbar">
+                        <li><a href="/home">Home</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li>
+                            <a href="/contact">Contact us</a>
+                        </li>
+                        <li><a href="/favorites">My favorites</a></li>
+                    </ul>
+                    <div class="nav-mobile-extras">
+                        <a
+                            href="/favorites"
+                            class="favorites-btn nav-mobile-action"
+                            ><i class="bi bi-heart-fill"></i> Favorites</a
+                        >
+                        <button
+                            type="button"
+                            class="profile-btn nav-mobile-action"
+                            onclick="window.location.href='/profile'"
+                        >
+                            <i class="bi bi-person-circle"></i> Profile
+                        </button>
+                        <button
+                            type="button"
+                            class="sign-out-btn nav-mobile-action"
+                        >
+                            Sign out
+                        </button>
+                    </div>
+                </div>
+                <div class="nav-icons">
+                    <a href="/favorites" class="favorites-btn" aria-label="Favorites"
+                        ><i class="bi bi-heart-fill"></i
+                    ></a>
+                    <button
+                        type="button"
+                        class="profile-btn"
+                        aria-label="Profile"
+                        onclick="window.location.href='/profile'"
+                    >
+                        <i class="bi bi-person-circle"></i>
+                    </button>
+                    <button type="button" class="sign-out-btn">Sign out</button>
+                    <button
+                        type="button"
+                        class="hamburger-menu"
+                        aria-label="Meny"
+                    >
+                        ☰
+                    </button>
+                </div>
+            </header>
+        </nav>
+
+        <section id="contact">
+            <div class="contact-container">
+                <div id="contact-image">
+                    <img
+                        src="/img/contact3.jpg"
+                        alt="Contact Picture"
+                    />
+                </div>
+                <div id="contact-text">
+                    <h1>Contact Us</h1>
+                    <p>
+                        We would love to hear from you! Whether you have
+                        questions, feedback, or just want to say hello, feel
+                        free to reach out to us. You can contact us through the
+                        form below or connect with us on our social media
+                        channels.
+                    </p>
+                </div>
+                <div id="form-container">
+                    <form id="contact-form">
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Your Name"
+                            required
+                        />
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Your Email"
+                            required
+                        />
+                        <textarea
+                            name="message"
+                            placeholder="Your Message"
+                            required
+                        ></textarea>
+                        <p id="contact-form-status" aria-live="polite"></p>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer" data-contact-nav="guest">
+            <div class="footer-inner">
+                <span class="footer-brand">BookNest</span>
+                <ul class="footer-links">
+                    <li><a href="/home">Home</a></li>
+                    <li><a href="/about">About us</a></li>
+                    <li>
+                        <a href="/contact"
+                            >Contact us</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#" data-open-modal="login">Log in</a>
+                    </li>
+                    <li>
+                        <a href="#" data-open-modal="signup">Sign up</a>
+                    </li>
+                </ul>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram"
+                        ><i class="fab fa-instagram"></i
+                    ></a>
+                    <a href="#" aria-label="Facebook"
+                        ><i class="fab fa-facebook-f"></i
+                    ></a>
+                    <a href="#" aria-label="LinkedIn"
+                        ><i class="fab fa-linkedin-in"></i
+                    ></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 BookNest. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <footer class="footer" data-contact-nav="auth" hidden>
+            <div class="footer-inner">
+                <span class="footer-brand">BookNest</span>
+                <ul class="footer-links">
+                    <li><a href="/home">Home</a></li>
+                    <li><a href="/about">About us</a></li>
+                    <li>
+                        <a href="/contact"
+                            >Contact us</a
+                        >
+                    </li>
+                </ul>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram"
+                        ><i class="fab fa-instagram"></i
+                    ></a>
+                    <a href="#" aria-label="Facebook"
+                        ><i class="fab fa-facebook-f"></i
+                    ></a>
+                    <a href="#" aria-label="LinkedIn"
+                        ><i class="fab fa-linkedin-in"></i
+                    ></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 BookNest. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <div id="login-modal" class="hidden">
+            <div class="login-box">
+                <button
+                    type="button"
+                    id="close-login"
+                    aria-label="Close-login-btn"
+                    class="close-login-btn"
+                >
+                    &times;
+                </button>
+                <h2 class="login-title">Log in</h2>
+                <form id="login-form" novalidate autocomplete="on">
+                    <label for="username">Username:</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        autocomplete="username"
+                        required
+                    />
+                    <label for="password">Password:</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="current-password"
+                        required
+                    />
+                    <button type="submit" class="login-submit-btn">
+                        Log in
+                    </button>
+                </form>
+                <p id="message" hidden></p>
+                <p id="error" role="alert"></p>
+            </div>
+        </div>
+        <div id="signup-modal" class="hidden">
+            <div class="login-box">
+                <button
+                    type="button"
+                    id="close-signup"
+                    aria-label="Close sign up"
+                    class="close-login-btn"
+                >
+                    &times;
+                </button>
+                <h2 class="login-title">Sign up</h2>
+                <form id="signup-form" novalidate autocomplete="on">
+                    <label for="signup-username">Username</label>
+                    <input
+                        type="text"
+                        id="signup-username"
+                        name="username"
+                        required
+                    />
+                    <label for="signup-email">Email</label>
+                    <input
+                        type="email"
+                        id="signup-email"
+                        name="email"
+                        required
+                    />
+                    <label for="signup-password">Password</label>
+                    <input
+                        type="password"
+                        id="signup-password"
+                        name="password"
+                        required
+                    />
+                    <button type="submit" class="login-submit-btn">
+                        Create account
+                    </button>
+                </form>
+                <p id="signup-error" role="alert"></p>
+            </div>
+        </div>
+
+        <script src="/js/contact-page.js"></script>
+        <script src="/dist/main.js" defer></script>
+    </body>
+</html>

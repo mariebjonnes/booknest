@@ -17,5 +17,5 @@
         "isolatedModules": true,
         "skipLibCheck": true
     },
-    "include": ["src", "app.ts", "db.ts"]
+    "include": ["backend", "app.ts"]
 }
