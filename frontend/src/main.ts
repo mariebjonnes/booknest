@@ -33,6 +33,9 @@ const signUpForm = document.getElementById(
 const signUpErrorEl = document.getElementById(
     'signup-error'
 ) as HTMLElement | null
+const signUpSuccessEl = document.getElementById(
+    'signup-success'
+) as HTMLElement | null
 
 // Öppnar signup-modal (alla knappar — desktop har egna knappar i .nav-icons)
 signUpBtns.forEach((btn) => {
@@ -73,12 +76,11 @@ signUpForm?.addEventListener('submit', async (event) => {
             return
         }
 
-        // Om registrering lyckas:
-
-        signUpModal?.classList.add('hidden')
-        if (messageEl) {
-            messageEl.textContent = 'Registration successful! Please log in.'
-            messageEl.hidden = false
+        // Om registrering lyckas: visa meddelande i signup-modalen
+        signUpForm?.reset()
+        if (signUpSuccessEl) {
+            signUpSuccessEl.textContent = 'Registration successful! Please log in.'
+            signUpSuccessEl.hidden = false
         }
     } catch {
         signUpErrorEl.textContent = 'An error occurred during registration'

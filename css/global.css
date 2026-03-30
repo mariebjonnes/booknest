@@ -35,7 +35,7 @@ nav {
     justify-content: space-between;
     background: #fff7d1;
     position: relative;
-    padding: 15px 20px;
+    padding: 15px 40px;
 }
 
 .logo-container {
@@ -141,6 +141,7 @@ nav {
 
 /* Footer design */
 .footer {
+    margin-top: auto;
     background: #fff7d1;
     border-top: 1px solid #e0d9b0;
     font-family: 'Lora', serif;

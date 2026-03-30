@@ -19,28 +19,29 @@ document.querySelectorAll('.sign-out-btn').forEach((btn) => {
 
 if (grid) {
     if (!userId) {
-        //Om användaren inte är inloggad så visas ett meddelande
         grid.innerHTML = '<p>You need to log in to see your favorites.</p>'
     } else {
-        //Ta bara bort favorit om man klickar på hjärtknappen
+        //Ta bort favorit via body-baserad DELETE (MySQL)
         grid.addEventListener('click', async (e) => {
             const btn = e.target.closest('button[data-book-id]')
             if (!btn) return
             try {
-                //Ta bort favorit från backend
-                const res = await fetch(
-                    `/api/favorites/${userId}/${encodeURIComponent(btn.dataset.bookId)}`,
-                    { method: 'DELETE' }
-                )
+                const res = await fetch('/api/favorites', {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: parseInt(userId),
+                        book_id: parseInt(btn.dataset.bookId)
+                    })
+                })
                 if (!res.ok) throw new Error()
-                //Om det lyckas, ta bort favorit från sidan
                 btn.closest('.book-card')?.remove()
             } catch {
                 alert('Could not remove favorite.')
             }
         })
 
-        //Hämtar alla favoriter till användaren
+        //Hämtar alla favoriter från MySQL (med title, authors, genres)
         fetch(`/api/favorites/${userId}`)
             .then((res) => {
                 if (!res.ok) throw new Error()
@@ -52,29 +53,34 @@ if (grid) {
                     grid.innerHTML = '<p>You have no favorites yet.</p>'
                     return
                 }
-                //Skapar ett kort för varje favorit
                 list.forEach((f) => {
+                    const coverUrl = getCoverUrl(f.title)
                     const card = document.createElement('div')
                     card.classList.add('book-card')
                     card.innerHTML = `
                     <div class="book-card-cover">
-                        <a class="book-card-link" href="/review/${f.bookId}">
-                            <img class="book-cover" src="" alt="">
+                        <a class="book-card-link" href="/review/${f.book_id}">
+                            ${coverUrl
+                                ? `<img class="book-cover" src="${coverUrl}" alt="">`
+                                : `<div class="book-cover-placeholder"></div>`}
                         </a>
                         <button type="button" class="favorite-btn remove-favorite-btn"
-                            data-book-id="${f.bookId}" aria-label="Remove from favorites">
+                            data-book-id="${f.book_id}" aria-label="Remove from favorites">
                             <i class="bi bi-heart-fill"></i>
                         </button>
                     </div>
-                    <a class="book-card-text" href="/review/${f.bookId}">
+                    <a class="book-card-text" href="/review/${f.book_id}">
                         <h3 class="book-title"></h3>
                         <p class="book-author"></p>
+                        <p class="book-genre"></p>
                     </a>`
-                    //Fyll i bild, titel och författare från API
-                    card.querySelector('.book-cover').src = f.coverUrl || ''
-                    card.querySelector('.book-cover').alt = f.title
+                    if (!coverUrl) {
+                        const ph = card.querySelector('.book-cover-placeholder')
+                        if (ph) ph.textContent = f.title
+                    }
                     card.querySelector('.book-title').textContent = f.title
-                    card.querySelector('.book-author').textContent = f.author
+                    card.querySelector('.book-author').textContent = f.authors || 'Okänd författare'
+                    card.querySelector('.book-genre').textContent = f.genres || ''
                     grid.appendChild(card)
                 })
             })

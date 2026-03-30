@@ -142,15 +142,24 @@ body {
 /* =============================================================================
    Knappar (recension)
    ============================================================================= */
+.review-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.edit-review-btn,
 .delete-review-btn {
     background: none;
     border: none;
     cursor: pointer;
     color: #999;
     font-size: 1rem;
+    padding: 0;
     transition: color 0.3s;
 }
 
+.edit-review-btn:hover,
 .delete-review-btn:hover {
     color: #c0392b;
 }

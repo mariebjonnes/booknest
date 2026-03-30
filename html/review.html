@@ -20,17 +20,42 @@
     <div id="loading-screen" class="loading-overlay">
         <div class="loading-book">📖</div>
     </div>
-    <nav>
+    <nav data-review-nav="guest">
         <header class="header">
             <div class="logo-container">
                 <img src="/img/book_logo.png" alt="BookNest logo" class="logo-img" />
                 <a href="/home" class="logo-title">BookNest</a>
             </div>
+            <div class="nav-container">
+                <ul class="navbar">
+                    <li><a href="/home">Home</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact us</a></li>
+                </ul>
+                <div class="mobile-btns">
+                    <button type="button" class="log-in-btn">Log in</button>
+                    <button type="button" class="sign-up-btn">Sign up</button>
+                </div>
+            </div>
+            <div class="nav-icons">
+                <button type="button" class="log-in-btn">Log in</button>
+                <button type="button" class="sign-up-btn">Sign up</button>
+                <button type="button" class="hamburger-menu" aria-label="Meny">☰</button>
+            </div>
+        </header>
+    </nav>
 
+    <nav data-review-nav="auth" hidden>
+        <header class="header">
+            <div class="logo-container">
+                <img src="/img/book_logo.png" alt="BookNest logo" class="logo-img" />
+                <a href="/home" class="logo-title">BookNest</a>
+            </div>
             <div class="nav-container">
                 <ul class="navbar">
                     <li><a href="/about">About Us</a></li>
                     <li><a href="/contact">Contact us</a></li>
+                    <li><a href="/favorites">My favorites</a></li>
                 </ul>
                 <div class="nav-mobile-extras">
                     <a href="/favorites" class="favorites-btn nav-mobile-action"><i class="bi bi-heart-fill"></i> Favorites</a>
@@ -38,11 +63,10 @@
                     <button type="button" class="sign-out-btn nav-mobile-action">Sign out</button>
                 </div>
             </div>
-
             <div class="nav-icons">
                 <a href="/favorites" class="favorites-btn" aria-label="Favorites"><i class="bi bi-heart-fill"></i></a>
                 <button type="button" class="profile-btn" aria-label="Profile" onclick="window.location.href='/profile'"><i class="bi bi-person-circle"></i></button>
-                <button type="button" class="sign-out-btn" id="sign-out-btn">Sign out</button>
+                <button type="button" class="sign-out-btn">Sign out</button>
                 <button type="button" class="hamburger-menu" aria-label="Meny">☰</button>
             </div>
         </header>
@@ -106,6 +130,7 @@
     </footer>
 
     <!-- Javascript koppling -->
+    <script src="/js/covers.js"></script>
     <script src="/js/hamburgerMenu.js"></script>
     <script src="/js/review.js"></script>
     <script src="/frontend/dist/welcome.js"></script>

@@ -1,14 +1,28 @@
 import { Router } from 'express'
-import { getBook, importBook } from '../controllers/books.js'
+import {
+    createBookController,
+    getAllBooksController,
+    getBookController,
+    updateBookController,
+    deleteBookController,
+    addAuthorToBookController,
+    removeAuthorFromBookController,
+    addGenreToBookController,
+    removeGenreFromBookController
+} from '../controllers/books.js'
 
 const router = Router()
 
-// Import a book from Gutendex API and save to database
-router.post('/import/:id', importBook)
+router.post('/', createBookController)
+router.get('/', getAllBooksController)
+router.get('/:id', getBookController)
+router.put('/:id', updateBookController)
+router.delete('/:id', deleteBookController)
 
-// Get a book by its gutendex ID
-router.get('/:id', getBook)
+router.post('/:bookId/authors', addAuthorToBookController)
+router.delete('/:bookId/authors/:authorId', removeAuthorFromBookController)
+
+router.post('/:bookId/genres', addGenreToBookController)
+router.delete('/:bookId/genres/:genreId', removeGenreFromBookController)
 
 export default router
-
-/* Get favorite book */

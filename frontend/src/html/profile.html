@@ -42,7 +42,7 @@
                         <button
                             type="button"
                             class="profile-btn nav-mobile-action"
-                            onclick="window.location.href='/profile'"
+                            onclick="window.location.href = '/profile'"
                         >
                             <i class="bi bi-person-circle"></i> Profile
                         </button>
@@ -55,19 +55,26 @@
                     </div>
                 </div>
                 <div class="nav-icons">
-                    <a href="/favorites" class="favorites-btn" aria-label="Favorites"
+                    <a
+                        href="/favorites"
+                        class="favorites-btn"
+                        aria-label="Favorites"
                         ><i class="bi bi-heart-fill"></i
                     ></a>
                     <button
                         type="button"
                         class="profile-btn"
                         aria-label="Profile"
-                        onclick="window.location.href='/profile'"
+                        onclick="window.location.href = '/profile'"
                     >
                         <i class="bi bi-person-circle"></i>
                     </button>
                     <button type="button" class="sign-out-btn">Sign out</button>
-                    <button type="button" class="hamburger-menu" aria-label="Meny">
+                    <button
+                        type="button"
+                        class="hamburger-menu"
+                        aria-label="Meny"
+                    >
                         ☰
                     </button>
                 </div>
@@ -87,13 +94,11 @@
                     <h1 id="profile-title">My Profile</h1>
                     <p class="profile-line">
                         <strong>Username:</strong>
-                        <span id="userName">Anna Wahlström Jardh</span>
+                        <span id="userName">AnnaWJ</span>
                     </p>
                     <p class="profile-line">
                         <strong>Email:</strong>
-                        <span id="userEmail"
-                            >anna.wahlstrom.jardh@example.com</span
-                        >
+                        <span id="userEmail">anna.test@example.com</span>
                     </p>
                     <p class="profile-line">
                         <strong>Bio:</strong>
@@ -103,7 +108,10 @@
                     </p>
                     <p class="profile-line">
                         <strong>Status:</strong>
-                        <span id="userStatus">Just nu: läser “...”</span>
+                        <span id="userStatus"
+                            >Just nu läser jag 'Alice's Adventures in
+                            Wonderland'</span
+                        >
                     </p>
                 </div>
             </div>

@@ -460,3 +460,10 @@ form button {
 form button:hover {
     background-color: #218838;
 }
+
+#signup-success {
+    color: #28a745;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-top: 10px;
+}
