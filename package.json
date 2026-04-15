@@ -4,7 +4,11 @@
     "description": "",
     "main": "index.js",
     "scripts": {
-        "build": "tsc --project backend/tsconfig.json",
+        "build:frontend": "tsc -p frontend/tsconfig.json",
+        "build": "tsc -p tsconfig.json",
+        "build:all": "npm run build:frontend && npm run build",
+        "db:up": "docker compose up -d",
+        "db:down": "docker compose down",
         "dev": "tsx watch ./app.ts",
         "test": "echo \"Error: no test specified\" && exit 1"
     },
